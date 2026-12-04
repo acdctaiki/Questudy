@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { applyExperience, calculateStreak, enemyFor, localDateKey, rewardPower, weeklyStats } from '../utils/game.js'
+import { applyExperience, calculateStreak, localDateKey, resolveAttack, rewardPower, weeklyStats } from '../utils/game.js'
 import { DATA_KEY, freshData, loadData, saveData } from '../utils/storage.js'
 
 export default function useQuestudyData() {
@@ -19,7 +19,15 @@ export default function useQuestudyData() {
   function completeQuest(quest) {
     const growth = applyExperience(data.player.level, data.player.exp, quest.exp)
     const power = rewardPower(quest.minutes)
-    const outcome = { quest, power, ...growth }
+    // 完了したクエストを含めた実績を結果画面に渡す。累計は保存済みデータと同じ値を表示。
+    const outcome = {
+      quest,
+      power,
+      ...growth,
+      previousLevel: data.player.level,
+      totalMinutes: data.player.totalMinutes + quest.minutes,
+      totalQuests: data.cleared + 1,
+    }
     setData(d => {
       return { ...d,
         player: { ...d.player, level: growth.level, exp: growth.exp, totalMinutes: d.player.totalMinutes + quest.minutes, power: d.player.power + power },
@@ -30,22 +38,15 @@ export default function useQuestudyData() {
     })
     return outcome
   }
-  function attack() {
-    if (data.player.power <= 0) return null
-    const damage = 10 + data.player.level * 2
-    const hp = Math.max(0, data.enemy.hp - damage)
-    const event = hp > 0
-      ? { damage, defeated: false, name: data.enemy.name }
-      : { damage: data.enemy.hp, defeated: true, name: data.enemy.name }
-    setData(d => {
-      if (d.player.power <= 0) return d
-      const nextHp = Math.max(0, d.enemy.hp - (10 + d.player.level * 2))
-      if (nextHp > 0) {
-        return { ...d, player: { ...d.player, power: d.player.power - 1 }, enemy: { ...d.enemy, hp: nextHp } }
-      }
-      return { ...d, player: { ...d.player, power: d.player.power - 1 }, enemy: enemyFor(d.enemy.id + 1, d.enemy.defeated + 1) }
+  // バトル計算はゲームロジック側の純粋関数に一本化して二重消費を防ぎます。
+  function attack(requestedHits = 1) {
+    const outcome = resolveAttack(data.player, data.enemy, requestedHits)
+    if (!outcome) return null
+    setData(current => {
+      const next = resolveAttack(current.player, current.enemy, requestedHits)
+      return next ? { ...current, player: next.player, enemy: next.enemy } : current
     })
-    return event
+    return outcome.event
   }
   function toggleDemoMode() { setData(d => ({ ...d, settings: { ...d.settings, demoMode: !d.settings.demoMode } })) }
   function reset() { localStorage.removeItem(DATA_KEY); localStorage.removeItem('questudy-v2-state'); setData(freshData) }
