@@ -1,0 +1,86 @@
+/* Questudy: 学習実績に根ざしたレベルアップ演出。従来の画面デザインとは独立。 */
+.growth-page { padding-top: 36px; padding-bottom: 60px; }
+.growth-scene {
+  position: relative; isolation: isolate; overflow: hidden;
+  max-width: 790px; margin-inline: auto; padding: 48px 40px 34px;
+  border: 1px solid rgba(232, 187, 104, .52);
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(231, 181, 83, .18), transparent 43%),
+    radial-gradient(ellipse at 50% 60%, rgba(57, 80, 143, .16), transparent 65%),
+    linear-gradient(145deg, #141d30 0%, #080c16 75%);
+  box-shadow: 0 0 0 6px rgba(232, 187, 104, .025), 0 24px 85px rgba(0, 0, 0, .36);
+  text-align: center;
+}
+.growth-scene::before, .growth-scene::after {
+  content: ''; position: absolute; pointer-events: none; inset: 11px;
+  border: 1px solid rgba(232, 187, 104, .11); z-index: -1;
+}
+.growth-scene::after { inset: auto 25% 0; height: 1px; border: 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.growth-content { position: relative; z-index: 1; }
+.growth-overline { margin: 0; font: 700 11px Cinzel, 'Noto Sans JP', sans-serif; letter-spacing: 3px; color: var(--gold); }
+.growth-intro { margin: 19px 0 0; font-size: 12px; letter-spacing: 1px; color: #c5cedf; }
+.growth-heading {
+  margin: 10px 0 6px !important; color: #fff8e8;
+  font: 700 clamp(38px, 7vw, 63px) Cinzel, 'Noto Sans JP', serif !important;
+  letter-spacing: 4px; text-shadow: 0 0 16px rgba(241, 192, 92, .56), 0 0 56px rgba(232, 187, 104, .23);
+  animation: growthReveal .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+.growth-heading span { color: var(--gold); }
+.growth-orbit {
+  position: absolute; top: -176px; left: calc(50% - 250px); width: 500px; height: 500px;
+  border-radius: 50%; border: 1px solid rgba(232, 187, 104, .13);
+  box-shadow: inset 0 0 0 30px rgba(232, 187, 104, .016), inset 0 0 0 90px rgba(232, 187, 104, .024);
+  animation: growthTurn 28s linear infinite; z-index: -1;
+}
+.growth-orbit::after {
+  content: '✦'; position: absolute; left: 50%; top: -9px; color: var(--gold);
+  font-size: 20px; text-shadow: 0 0 12px var(--gold);
+}
+.growth-sparks { pointer-events: none; position: absolute; inset: 0; z-index: -1; }
+.growth-sparks i { width: 5px; height: 5px; position: absolute; border-radius: 50%; background: #ffecc8; box-shadow: 0 0 12px 2px rgba(255, 205, 116, .55); animation: growthSpark 2.9s ease-in-out infinite; }
+.growth-levels { margin: 15px auto 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 36px); }
+.growth-level { display: grid; gap: 3px; text-align: center; }
+.growth-level small { font: 700 10px Cinzel; letter-spacing: 2px; color: #8e9ab1; }
+.growth-level b { font: 700 clamp(19px, 3.5vw, 29px) Cinzel, serif; color: #8c99af; }
+.growth-level-after b { color: #f3c875; text-shadow: 0 0 24px rgba(240, 187, 90, .55); }
+.growth-level-arrow { font-size: 25px; color: var(--gold); animation: growthPulse 2s ease-in-out infinite; }
+.growth-emblem { width: 68px; height: 68px; border: 1px solid rgba(232, 187, 104, .7); display: grid; place-items: center; margin: 24px auto 15px; transform: rotate(45deg); box-shadow: 0 0 36px rgba(232, 187, 104, .16), inset 0 0 26px rgba(232, 187, 104, .06); animation: growthEmblem .7s .15s ease-out both; }
+.growth-emblem span { transform: rotate(-45deg); font-size: 37px; color: #f8d68f; text-shadow: 0 0 16px var(--gold); }
+.growth-message { font-size: clamp(17px, 3vw, 24px); letter-spacing: 1px; margin: 17px 0 12px; color: #fff5de; }
+.growth-copy { line-height: 1.9; font-size: 12px; color: #bbc5d8; margin: 0 auto; max-width: 580px; overflow-wrap: anywhere; }
+.growth-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 25px auto 0; }
+.growth-stats div { background: rgba(12, 20, 34, .73); border: 1px solid #3c4555; padding: 17px 8px; }
+.growth-stats dt { font-size: 10px; color: #c0c9d8; }
+.growth-stats dd { margin: 10px 0 0; font: 700 clamp(22px, 4vw, 31px) Cinzel, 'Noto Sans JP', sans-serif; color: #f7d087; font-variant-numeric: tabular-nums; }
+.growth-stats dd small { margin-left: 3px; font: 600 10px 'Noto Sans JP', sans-serif; }
+.growth-title-award { max-width: 620px; margin: 12px auto 0; display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; padding: 18px 24px; background: linear-gradient(95deg, rgba(165, 119, 47, .18), rgba(20, 29, 48, .84)); border: 1px solid rgba(232, 187, 104, .43); }
+.growth-title-icon { font-size: 33px; color: #edc57f; text-shadow: 0 0 18px rgba(232, 187, 104, .55); }
+.growth-title-award div { display: grid; gap: 4px; }
+.growth-title-award small { color: #e7bc76; letter-spacing: 1px; font-size: 10px; }
+.growth-title-award strong { color: #fff6e4; font-size: 17px; }
+.growth-title-award div > span { color: #9aa7bb; font-size: 10px; }
+.growth-rewards { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; margin: 20px auto; color: #a7b2c6; font-size: 11px; }
+.growth-rewards strong { color: var(--gold); margin-left: 5px; }
+.growth-actions { flex-wrap: wrap; margin-top: 19px; }
+.growth-actions .primary, .growth-actions .secondary { min-height: 45px; }
+.growth-footnote { margin: 23px auto 0; max-width: 580px; font-size: 10px; line-height: 1.7; color: #7e8ca6; }
+@keyframes growthReveal { from { opacity: 0; transform: translateY(18px) scale(.86); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes growthTurn { to { transform: rotate(360deg); } }
+@keyframes growthPulse { 50% { opacity: .6; transform: scale(1.3); } }
+@keyframes growthSpark { 0%, 100% { opacity: .1; transform: translateY(5px) scale(.65); } 50% { opacity: 1; transform: translateY(-10px) scale(1.3); } }
+@keyframes growthEmblem { from { opacity: 0; transform: rotate(15deg) scale(.65); } to { opacity: 1; transform: rotate(45deg) scale(1); } }
+@media (max-width: 600px) {
+  .growth-page { padding: 15px 12px 40px; }
+  .growth-scene { padding: 34px 16px 29px; }
+  .growth-heading { letter-spacing: 1px; }
+  .growth-copy { font-size: 11px; }
+  .growth-stats { gap: 6px; }
+  .growth-stats div { padding: 13px 5px; }
+  .growth-stats dt { font-size: 9px; }
+  .growth-title-award { padding: 13px 11px; }
+  .growth-title-award strong { font-size: 14px; }
+  .growth-actions { display: grid; gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .growth-heading, .growth-orbit, .growth-level-arrow, .growth-emblem, .growth-sparks i { animation: none !important; }
+}
