@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { applyExperience, calculateStreak, localDateKey, resolveAttack, rewardPower, weeklyStats } from '../utils/game.js'
-import { DATA_KEY, freshData, loadData, saveData } from '../utils/storage.js'
+import { freshData, loadData, loadModeData, resetModeData, saveData } from '../utils/storage.js'
 
 export default function useQuestudyData() {
   const [data, setData] = useState(loadData)
@@ -25,6 +25,7 @@ export default function useQuestudyData() {
       power,
       ...growth,
       previousLevel: data.player.level,
+      demoMode: data.settings.demoMode,
       totalMinutes: data.player.totalMinutes + quest.minutes,
       totalQuests: data.cleared + 1,
     }
@@ -48,7 +49,10 @@ export default function useQuestudyData() {
     })
     return outcome.event
   }
-  function toggleDemoMode() { setData(d => ({ ...d, settings: { ...d.settings, demoMode: !d.settings.demoMode } })) }
-  function reset() { localStorage.removeItem(DATA_KEY); localStorage.removeItem('questudy-v2-state'); setData(freshData) }
+  function toggleDemoMode() {
+    saveData(data)
+    setData(loadModeData(!data.settings.demoMode))
+  }
+  function reset() { setData(resetModeData(data.settings.demoMode)) }
   return { data, setData, derived, onboard, saveQuest, deleteQuest, completeQuest, attack, toggleDemoMode, reset }
 }

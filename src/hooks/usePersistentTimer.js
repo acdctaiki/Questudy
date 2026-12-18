@@ -38,7 +38,11 @@ export default function usePersistentTimer(onComplete) {
     }
   }, [timer?.remaining, timer?.running])
 
-  function prepare(quest) { completed.current = false; setTimer({ quest, remaining: quest.minutes * 60, running: false, endAt: null }) }
+  function prepare(quest) {
+    if (timer) return
+    completed.current = false
+    setTimer({ quest, remaining: quest.minutes * 60, running: false, endAt: null })
+  }
   function toggle() {
     setTimer(current => {
       if (!current) return null
@@ -47,6 +51,12 @@ export default function usePersistentTimer(onComplete) {
     })
   }
   function cancel() { setTimer(null); completed.current = false }
-  function demoFinish() { if (!timer) return; const quest = timer.quest; setTimer(null); completeRef.current(quest) }
+  function demoFinish() {
+    if (!timer || completed.current) return
+    completed.current = true
+    const quest = timer.quest
+    setTimer(null)
+    completeRef.current(quest)
+  }
   return { timer, prepare, toggle, cancel, demoFinish }
 }

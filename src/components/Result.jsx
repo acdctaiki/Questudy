@@ -41,7 +41,7 @@ function LevelUpExperience({ result, navigate }) {
         </div>
         <div className="growth-emblem" aria-hidden="true"><span>✦</span></div>
         <h2 className="growth-message">昨日の自分を、超えていく。</h2>
-        <p className="growth-copy">「{result.quest.title}」を達成。<br />この数字は、あなたが実際に積み重ねた時間の記録です。</p>
+        <p className="growth-copy">「{result.quest.title}」を達成。<br />{result.demoMode ? '発表用の模擬学習記録です。通常の学習記録には反映されません。' : 'この数字は、あなたが積み重ねた学習時間の記録です。'}</p>
 
         <dl className="growth-stats" aria-label="これまでの学習実績">
           <div><dt>今回の学習</dt><dd>+{result.quest.minutes}<small>分</small></dd></div>
@@ -66,7 +66,7 @@ function LevelUpExperience({ result, navigate }) {
           <button className="secondary" onClick={() => navigate('home')}>ホームに戻る</button>
           <button className="primary" onClick={() => navigate('battle')}>積み重ねた力で戦う →</button>
         </div>
-        <p className="growth-footnote">※学習時間・達成件数は記録された活動です。学力そのものを判定するものではありません。</p>
+        <p className="growth-footnote">{result.demoMode ? '※デモ用の数値です。実際の学習実績ではありません。' : '※学習時間・達成件数は記録された活動です。学力そのものを判定するものではありません。'}</p>
       </div>
     </section>
   )
@@ -81,7 +81,8 @@ export default function Result({ result, navigate }) {
     <span className="clear-badge">QUEST CLEAR!</span>
     <div className="trophy">✦</div>
     <h1>{result.quest.title}</h1>
-    <p>{result.quest.minutes}分の学習を記録しました</p>
+    <p>{result.demoMode ? `${result.quest.minutes}分の模擬学習を記録しました（デモ）` : `${result.quest.minutes}分の学習を記録しました`}</p>
+    <div className="focus-encouragement result-encouragement"><small>✦ QUEST COMPLETE</small><p>一つの目標を達成。次の一歩につなげよう。</p><span>{result.demoMode ? 'デモ累計' : '累計学習'} {result.totalMinutes}分 ・ 達成 {result.totalQuests}件</span></div>
     <div className="result-rewards">
       <div><small>経験値</small><strong>+{result.quest.exp}</strong></div>
       <div><small>バトル力</small><strong>+{result.power}</strong></div>

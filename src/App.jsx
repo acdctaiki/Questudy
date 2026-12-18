@@ -31,16 +31,32 @@ export default function App() {
     setView('result')
   })
 
-  useEffect(() => { if (timer.timer && view === 'home') setView('timer') }, [])
+  useEffect(() => { if (timer.timer && view === 'home' && (!timer.timer.running || timer.timer.remaining > 0)) setView('timer') }, [])
 
   function navigate(next) {
     if (timer.timer && next === 'quests') next = 'timer'
     if (timer.timer && next !== 'timer' && timer.timer.running) {
       if (!confirm('集中タイマーが動いています。別の画面へ移動しますか？タイマーは裏で継続します。')) return
     }
+    if (next === 'questForm') setEditing(null)
     setView(next)
   }
-  function startQuest(quest) { timer.prepare(quest); setView('timer') }
+  function startQuest(quest) {
+    // 準備中・一時停止中のタイマーも含め、既存のクエストを上書きしない。
+    if (timer.timer) { setView('timer'); return }
+    timer.prepare(quest)
+    setView('timer')
+  }
+  function toggleDemo() {
+    if (timer.timer) {
+      alert('タイマーの完了または中断後に、モードを切り替えてください。')
+      return
+    }
+    questudy.toggleDemoMode()
+    setResult(null)
+    setEditing(null)
+    setView('status')
+  }
   function createQuest() { setEditing(null); setView('questForm') }
   function editQuest(quest) { setEditing(quest); setView('questForm') }
   function saveQuest(quest) { questudy.saveQuest(quest); setEditing(null); setView('quests') }
@@ -49,12 +65,12 @@ export default function App() {
 
   if (!data.onboarded) return <Onboarding onBegin={questudy.onboard}/>
   return <Layout data={data} view={view} navigate={navigate}>
-    {view === 'home' && <Home data={data} streak={derived.streak} onStart={startQuest} navigate={navigate}/>} 
-    {view === 'quests' && <QuestList quests={data.quests} onStart={startQuest} onEdit={editQuest} onDelete={questudy.deleteQuest} onCreate={createQuest}/>} 
-    {view === 'questForm' && <QuestForm initial={editing} onSave={saveQuest} onCancel={() => navigate('quests')}/>} 
-    {view === 'timer' && timer.timer && <FocusTimer timer={timer.timer} onToggle={timer.toggle} onCancel={cancelTimer} onDemoFinish={timer.demoFinish} demoMode={data.settings.demoMode}/>} 
-    {view === 'result' && result && <Result result={result} navigate={navigate}/>} 
-    {view === 'battle' && <Battle data={data} onAttack={questudy.attack}/>} 
-    {view === 'status' && <Status data={data} streak={derived.streak} week={derived.week} onToggleDemo={questudy.toggleDemoMode} onReset={reset}/>} 
+    {view === 'home' && <Home data={data} streak={derived.streak} onStart={startQuest} navigate={navigate}/>}
+    {view === 'quests' && <QuestList quests={data.quests} onStart={startQuest} onEdit={editQuest} onDelete={questudy.deleteQuest} onCreate={createQuest}/>}
+    {view === 'questForm' && <QuestForm initial={editing} onSave={saveQuest} onCancel={() => navigate('quests')}/>}
+    {view === 'timer' && timer.timer && <FocusTimer timer={timer.timer} onToggle={timer.toggle} onCancel={cancelTimer} onDemoFinish={() => { if (data.settings.demoMode) timer.demoFinish() }} demoMode={data.settings.demoMode}/>}
+    {view === 'result' && result && <Result result={result} navigate={navigate}/>}
+    {view === 'battle' && <Battle data={data} onAttack={questudy.attack}/>}
+    {view === 'status' && <Status data={data} streak={derived.streak} week={derived.week} onToggleDemo={toggleDemo} onReset={reset}/>}
   </Layout>
 }
