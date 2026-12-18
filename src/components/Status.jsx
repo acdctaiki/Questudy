@@ -1,3 +1,11 @@
+/**
+ * Questudy / チーム20
+ * 企画書 5.1 に基づく主担当: D 戸倉 大貴
+ * 担当領域: 記録・保存・統合
+ * このファイルの役割: 学習記録、週間グラフ、連続日数、設定の表示
+ * 担当区分を示すコメントであり、個々の変更の執筆者を示すものではありません。
+ */
+
 import { expNeeded } from '../utils/game.js'
 import { titleForLevel } from '../utils/titles.js'
 import { PageHead } from './Common.jsx'

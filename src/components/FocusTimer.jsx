@@ -1,3 +1,11 @@
+/**
+ * Questudy / チーム20
+ * 企画書 5.1 に基づく主担当: B 佐藤 一樹
+ * 担当領域: タイマー・完了処理
+ * このファイルの役割: 残り時間の表示、一時停止・中断・デモ完了操作
+ * 担当区分を示すコメントであり、個々の変更の執筆者を示すものではありません。
+ */
+
 export default function FocusTimer({ timer, onToggle, onCancel, onDemoFinish, demoMode }) {
   const total = timer.quest.minutes * 60
   const progress = Math.min(360, (total - timer.remaining) / total * 360)

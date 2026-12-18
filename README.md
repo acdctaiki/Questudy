@@ -77,9 +77,22 @@ src/
 
 今回の改修は既存の保存キーを変えません。以前からプレイしている場合、保存済みの敵のHPは倒すまでそのまま引き継がれ、次の敵から新しいバランスが適用されます。
 
-## チーム内の担当・貢献
+## チーム内の担当・貢献（チーム20）
 
-**ここには実際の4人の担当・改修内容・テスト内容を最終提出前に記入してください。** 予定上の担当を実績として記載しないでください。各自の担当機能とGitHubの変更履歴を確認して整理します。
+企画書「5.1 役割分担」に基づく主担当と、対応するソースコードを示します。各リンク先の冒頭にも主担当・担当領域・ファイルの役割をコメントで記載しています。
+
+| 担当 | メンバー | 主担当の機能 | 企画書に記載された主な対象ファイル |
+| --- | --- | --- | --- |
+| A | 林 凛太郎 | クエスト管理・入力UI：一覧、作成、編集、削除、入力検証 | [QuestList.jsx](src/components/QuestList.jsx) / [QuestForm.jsx](src/components/QuestForm.jsx) |
+| B | 佐藤 一樹 | タイマー・完了処理：開始、一時停止、復元、中断、リザルト、履歴追加 | [FocusTimer.jsx](src/components/FocusTimer.jsx) / [Result.jsx](src/components/Result.jsx) / [usePersistentTimer.js](src/hooks/usePersistentTimer.js) |
+| C | 吉永 慎太郎 | 成長・バトル：EXP、レベル、バトル力、敵、演出、数値調整 | [Battle.jsx](src/components/Battle.jsx) / [game.js](src/utils/game.js) |
+| D | 戸倉 大貴 | 記録・保存・統合：週間グラフ、連続日数、保存、移行、全画面統合、公開 | [Status.jsx](src/components/Status.jsx) / [storage.js](src/utils/storage.js) / [App.jsx](src/App.jsx) |
+
+### 機能間の連携・共同作業
+
+- クエスト完了から履歴・成長・戦闘への連携は [useQuestudyData.js](src/hooks/useQuestudyData.js) などで管理しています。企画書で個別のファイル担当が指定されていないため、特定の執筆者には帰属させていません。
+- 企画書上のレビュー方針は A と B、C と D の相互レビュー、統合時の全員確認です。デザイン、企画書、発表資料、リハーサルは共同作業の区分です。
+- この表とコードコメントは企画書上の主担当を示すもので、個々の変更の執筆者や実際のレビュー・テスト実績を保証するものではありません。実際の変更履歴はGitHubのコミット履歴とチーム内の記録で確認してください。
 
 ## GitHub Pages
 

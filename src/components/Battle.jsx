@@ -1,3 +1,11 @@
+/**
+ * Questudy / チーム20
+ * 企画書 5.1 に基づく主担当: C 吉永 慎太郎
+ * 担当領域: 成長・バトル
+ * このファイルの役割: 敵の表示、攻撃操作、戦闘演出
+ * 担当区分を示すコメントであり、個々の変更の執筆者を示すものではありません。
+ */
+
 import { useEffect, useState } from 'react'
 import { PageHead } from './Common.jsx'
 import { enemyPresentation } from '../utils/game.js'

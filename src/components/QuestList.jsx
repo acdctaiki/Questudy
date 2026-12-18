@@ -1,3 +1,11 @@
+/**
+ * Questudy / チーム20
+ * 企画書 5.1 に基づく主担当: A 林 凛太郎
+ * 担当領域: クエスト管理・入力UI
+ * このファイルの役割: クエスト一覧、開始・編集・削除の操作
+ * 担当区分を示すコメントであり、個々の変更の執筆者を示すものではありません。
+ */
+
 import { rewardPower } from '../utils/game.js'
 import { PageHead } from './Common.jsx'
 

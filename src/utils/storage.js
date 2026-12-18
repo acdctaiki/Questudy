@@ -1,3 +1,11 @@
+/**
+ * Questudy / チーム20
+ * 企画書 5.1 に基づく主担当: D 戸倉 大貴
+ * 担当領域: 記録・保存・統合
+ * このファイルの役割: LocalStorageへの保存・読込と旧データの移行
+ * 担当区分を示すコメントであり、個々の変更の執筆者を示すものではありません。
+ */
+
 import { enemyFor, localDateKey } from './game.js'
 
 export const DATA_KEY = 'questudy-v3-state'

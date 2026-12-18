@@ -1,3 +1,11 @@
+/**
+ * Questudy / チーム20
+ * 企画書 5.1 に基づく主担当: B 佐藤 一樹
+ * 担当領域: タイマー・完了処理
+ * このファイルの役割: タイマーの進行・一時停止・復元・完了通知
+ * 担当区分を示すコメントであり、個々の変更の執筆者を示すものではありません。
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { loadTimer, saveTimer } from '../utils/storage.js'
 
